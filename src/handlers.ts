@@ -118,6 +118,17 @@ export const handlers: Handler[] = [
   },
 
   // Resolution handlers (lines 330-378 in handlers.go)
+  // A trailing "-4k" is usually a cut-off site suffix (e.g. "-4kHdHub.com"), so
+  // a lower resolution stated earlier in the name wins over it, unless the name
+  // says it was upscaled. 2160p needs no rule: it already reads as 4k.
+  {
+    field: 'resolution',
+    pattern:
+      /\b(1080p|720p|480p)\b(?!.*\b(?:1080p|720p|480p)\b)(?<!upscal.*)(?!.*upscal).*-4k$/i,
+    transform: toLowercase(),
+    remove: true,
+    matchGroup: 1
+  },
   {
     field: 'resolution',
     pattern:
