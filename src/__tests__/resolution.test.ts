@@ -107,4 +107,26 @@ describe('Resolution Detection Tests', () => {
     );
     expect(result.resolution).toBe('720p');
   });
+
+  test.each([
+    [
+      'Breaking Bad S01E01 1080p BluRay REMUX AVC [Hindi DD 2.0 + English DTS-HD.MA 5.1] x264 (FraMeSToR-4k',
+      '1080p'
+    ],
+    ['Movie.2024.720p.WEB-DL.x264-GROUP-4k', '720p'],
+    ['Movie 2024 720p 1080p x264-4k', '1080p']
+  ])('trailing "-4k" does not override %s', (name, expected) => {
+    expect(parseTorrentTitle(name).resolution).toBe(expected);
+  });
+
+  test.each([
+    ['Movie 2024 BluRay REMUX-4k', '4k'],
+    ['Movie.2024.1080p.UpScaled.4K', '4k'],
+    ['Movie 2024 1080p to 4K', '4k'],
+    ['Movie 2024 1080p UpScaled-4k', '4k'],
+    ['Movie 2024 AI Upscale 1080p-4K', '4k'],
+    ['Movie.2024.2160p.WEB-DL.x265-GROUP-4k', '4k']
+  ])('still reads 4k in %s', (name, expected) => {
+    expect(parseTorrentTitle(name).resolution).toBe(expected);
+  });
 });
